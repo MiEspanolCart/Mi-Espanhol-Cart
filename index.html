@@ -2,372 +2,211 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172b35">
-<title>Mi Español</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#527d6b">
+<title>Mi Español — Gramática avançada</title>
 <style>
-:root {
-  --bg:#f5f3ee;
-  --dark:#172b35;
-  --green:#527b68;
-  --orange:#d78b65;
-  --white:#fff;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--dark);
-}
-header{
- background:var(--dark);
- color:white;
- padding:28px 22px;
- border-radius:0 0 25px 25px;
-}
-header small{color:#c5d4cb;letter-spacing:2px}
-header h1{font-family:Georgia,serif;font-size:34px;margin:12px 0 5px}
-header p{color:#d8e2dc}
-main{padding:20px;max-width:700px;margin:auto}
-.card{
- background:white;
- border-radius:16px;
- padding:20px;
- margin:15px 0;
- box-shadow:0 3px 14px #0000000c;
-}
-h2{font-family:Georgia,serif}
-button{
- border:0;
- border-radius:10px;
- padding:13px 17px;
- background:var(--green);
- color:white;
- font-size:15px;
- cursor:pointer;
- margin:5px 3px 5px 0;
-}
-button.secondary{background:#e9eee9;color:var(--dark)}
-button.orange{background:var(--orange)}
-input,select{
- width:100%;padding:13px;border:1px solid #ddd;
- border-radius:9px;font-size:16px;margin:8px 0;
- background:white;
-}
-.progress{height:9px;background:#e5e5e5;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:var(--green);width:0%}
-.lesson{line-height:1.65}
-.example{background:#f0f3ef;padding:13px;border-left:4px solid var(--green);margin:12px 0;border-radius:5px}
-.option{display:block;width:100%;text-align:left;background:#edf1ed;color:var(--dark);margin:8px 0}
-.option:hover{background:#dce8df}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
-nav button{flex:1;min-width:90px}
-footer{text-align:center;color:#888;padding:30px;font-size:12px}
-.hidden{display:none}
+:root{--green:#527d6b;--green2:#3f6757;--ink:#1d3039;--paper:#f5f3ed;--card:#fff;--muted:#65737a;--line:#e7e9e5;--gold:#d9b66d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#426b5a,#648d7b);color:white;padding:26px 20px 22px;border-radius:0 0 28px 28px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}
+.brand{font-family:Georgia,serif;font-size:34px;font-weight:bold;letter-spacing:-1px;margin:0}
+header p{margin:5px 0 18px;color:#edf4ef}
+.progressbox{background:#ffffff26;border:1px solid #ffffff55;border-radius:16px;padding:12px 14px}
+.progressline{height:9px;background:#ffffff55;border-radius:20px;overflow:hidden;margin-top:7px}.progressline span{display:block;height:100%;width:0;background:#f4d68e;border-radius:20px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:15px 0;position:sticky;top:0;background:var(--paper);z-index:5}
+nav button,.btn{border:0;border-radius:13px;padding:11px 15px;background:var(--green);color:white;font-size:15px;font-weight:650;white-space:nowrap}
+nav button.active{background:var(--ink)}button{cursor:pointer}
+h1,h2,h3{line-height:1.25}h2{font-family:Georgia,serif;font-size:29px;margin:18px 0}
+h3{font-size:20px;margin:0 0 8px}
+.sub{color:var(--muted);margin-top:-8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:19px;margin:12px 0;box-shadow:0 5px 18px #1d303908}
+.module{display:flex;flex-direction:column;gap:9px}
+.module .btn{align-self:flex-start;margin-top:auto}
+.tag{display:inline-block;background:#eaf1ec;color:#365d4c;border-radius:30px;padding:3px 10px;font-size:12px;font-weight:700}
+.lesson{margin:14px 0}.lesson summary{font-weight:750;font-size:18px;cursor:pointer;list-style:none}.lesson summary:after{content:"＋";float:right;color:var(--green)}.lesson[open] summary:after{content:"−"}
+.lesson-body{padding-top:14px}.lesson-body h4{margin:18px 0 5px;color:var(--green2);font-size:16px}
+.example{background:#f1f5f1;border-left:4px solid var(--green);padding:11px 13px;border-radius:0 12px 12px 0;margin:10px 0}
+.es{font-weight:700}.pt{color:#53636a;font-size:14px}.note{background:#fff7e7;border:1px solid #f1dfb8;padding:12px;border-radius:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f2f5f2}
+input,select,textarea{font:inherit;border:1px solid #cbd4ce;border-radius:11px;padding:11px;width:100%;background:white;color:var(--ink)}
+.answer{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;display:block;background:#fff}
+.feedback{padding:12px;border-radius:12px;margin-top:10px;display:none}.correct{background:#e7f4eb}.wrong{background:#fff0e9}
+.small{font-size:13px;color:var(--muted)}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:13px}
+@media(min-width:700px){header{padding:34px 28px}.brand{font-size:42px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<small>APRENDIZAJE · CULTURA · GRAMÁTICA</small>
-<h1>Mi Español</h1>
-<p>Un camino hacia el dominio del español.</p>
-</header>
-
-<main>
-
-<section class="card">
-<h2>¡Bienvenida!</h2>
-<p>Seu espaço de aperfeiçoamento do espanhol.</p>
-<p><strong>Nível:</strong> Avançado</p>
-<p><strong>Variedade:</strong> Espanhol latino-americano</p>
-<p><strong>Método:</strong> Gramática, prática e cultura.</p>
-<div class="progress"><div id="bar"></div></div>
-<p id="percent">Seu progresso: 0%</p>
-</section>
-
-<nav>
-<button onclick="show('home')">Início</button>
-<button onclick="show('lessons')">Aulas</button>
-<button onclick="show('quiz')">Exercícios</button>
-<button onclick="show('verbs')">Verbos</button>
+<header><div class="wrap">
+  <p class="brand">Mi Español</p>
+  <p>Gramática avançada • Espanhol latino-americano</p>
+  <div class="progressbox"><strong>Seu progresso: <span id="progressText">0%</span></strong><div class="progressline"><span id="progressBar"></span></div><span class="small" style="color:#f1f5f1" id="progressDetail">Nenhuma aula concluída ainda.</span></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="Navegação principal">
+<button class="active" data-view="home">Início</button><button data-view="lessons">Aulas</button><button data-view="practice">Exercícios</button><button data-view="verbs">Conjugador</button><button data-view="reference">Consulta rápida</button>
 </nav>
-
-<section id="home">
-<div class="card">
-<h2>Tu recorrido</h2>
-<p>Estude um pouco todos os dias. A consistência é o segredo da fluência.</p>
-<button onclick="show('lessons')">Começar a estudar</button>
+<section id="home" class="view">
+<h2>Bem-vinda ao seu curso</h2>
+<p class="sub">Estude com profundidade, compare estruturas e pratique o uso real do espanhol.</p>
+<div class="grid">
+<div class="card"><span class="tag">12 aulas</span><h3>Biblioteca gramatical</h3><p>Explicações, formação, usos, exemplos, irregularidades e contrastes com o português.</p><button class="btn" onclick="showView('lessons')">Abrir aulas</button></div>
+<div class="card"><span class="tag">Prática ativa</span><h3>Exercícios comentados</h3><p>Teste seu domínio e leia a explicação de cada resposta.</p><button class="btn" onclick="showView('practice')">Praticar agora</button></div>
+<div class="card"><span class="tag">Ferramenta</span><h3>Conjugador</h3><p>Consulte modelos de conjugação de verbos frequentes.</p><button class="btn" onclick="showView('verbs')">Consultar verbos</button></div>
 </div>
-<div class="card">
-<h2>Objetivo de aprendizagem</h2>
-<p>Dominar estruturas avançadas, tempos verbais, subjuntivo, conectores e nuances do espanhol.</p>
-</div>
+<div class="card"><h3>Como aproveitar as aulas</h3><ol><li>Leia a explicação e observe a formação.</li><li>Compare os exemplos em espanhol e português.</li><li>Preste atenção às notas sobre usos latino-americanos.</li><li>Faça os exercícios sem consultar o gabarito.</li><li>Marque a aula como concluída quando conseguir explicar a regra com suas palavras.</li></ol><p class="note">O espanhol varia entre países e até entre regiões. As aulas apresentam usos gerais e sinalizam diferenças importantes, sem tratar uma variedade como a única correta.</p></div>
 </section>
-
-<section id="lessons" class="hidden">
-<h2>Biblioteca de gramática</h2>
+<section id="lessons" class="view hidden">
+<h2>Biblioteca de gramática</h2><p class="sub">Abra cada aula para estudar. A conclusão fica salva neste aparelho.</p>
 <div id="lessonList"></div>
-<div id="lessonContent" class="card hidden"></div>
 </section>
-
-<section id="quiz" class="hidden">
+<section id="practice" class="view hidden">
+<h2>Exercícios de gramática</h2><p class="sub">Responda e confira a justificativa. As questões misturam tempos verbais e estruturas avançadas.</p>
+<div id="quizArea" class="card"></div>
+</section>
+<section id="verbs" class="view hidden">
+<h2>Conjugador essencial</h2><p class="sub">Modelos de conjugação para consulta. Selecione o verbo e o tempo.</p>
 <div class="card">
-<h2>Prueba de conocimientos</h2>
-<p>Teste seu domínio da gramática espanhola.</p>
-<div id="question"></div>
-<div id="answers"></div>
-<p id="feedback"></p>
-<button onclick="nextQuestion()">Próxima questão</button>
+<label for="verbSelect">Verbo</label><select id="verbSelect"><option value="hablar">hablar</option><option value="comer">comer</option><option value="vivir">vivir</option><option value="tener">tener</option><option value="ser">ser</option><option value="estar">estar</option><option value="ir">ir</option><option value="hacer">hacer</option><option value="poder">poder</option><option value="decir">decir</option></select>
+<label for="tenseSelect">Tempo verbal</label><select id="tenseSelect"><option value="pres">Presente do indicativo</option><option value="indef">Pretérito indefinido</option><option value="imp">Pretérito imperfecto</option><option value="fut">Futuro simple</option><option value="cond">Condicional simple</option><option value="subj">Presente do subjuntivo</option><option value="subjimp">Imperfecto do subjuntivo (-ra)</option></select>
+<div id="conjugation" style="margin-top:14px"></div>
 </div>
 </section>
-
-<section id="verbs" class="hidden">
-<div class="card">
-<h2>Conjugador de verbos</h2>
-<p>Escolha um verbo e um tempo verbal.</p>
-<select id="verb">
-<option value="hablar">Hablar</option>
-<option value="comer">Comer</option>
-<option value="vivir">Vivir</option>
-<option value="ser">Ser</option>
-<option value="estar">Estar</option>
-<option value="ir">Ir</option>
-</select>
-<select id="tense">
-<option value="presente">Presente de indicativo</option>
-<option value="preterito">Pretérito indefinido</option>
-<option value="imperfecto">Pretérito imperfecto</option>
-<option value="subjuntivo">Presente de subjuntivo</option>
-</select>
-<button onclick="conjugate()">Conjugar</button>
-<div id="conjugation"></div>
-</div>
+<section id="reference" class="view hidden">
+<h2>Consulta rápida</h2>
+<div class="card"><h3>Indicativo, subjuntivo e imperativo</h3><table><tr><th>Modo</th><th>Função geral</th><th>Exemplo</th></tr><tr><td>Indicativo</td><td>Apresenta fatos, informações e avaliações tratadas como reais.</td><td><b> sé</b> que viene.</td></tr><tr><td>Subjuntivo</td><td>Entra em contextos de desejo, dúvida, emoção, finalidade, hipótese e avaliação.</td><td>Espero que <b>venga</b>.</td></tr><tr><td>Imperativo</td><td>Ordens, pedidos, instruções e conselhos.</td><td><b>Ven</b> aquí. / No <b>vengas</b>.</td></tr></table></div>
+<div class="card"><h3>Tempos do passado: diferença central</h3><table><tr><th>Tempo</th><th>Ideia típica</th><th>Exemplo</th></tr><tr><td>Indefinido</td><td>Evento passado visto como concluído.</td><td>Ayer estudié.</td></tr><tr><td>Imperfecto</td><td>Hábito, descrição ou situação em desenvolvimento no passado.</td><td>De niña estudiaba.</td></tr><tr><td>Perfecto compuesto</td><td>Passado ligado ao presente ou período ainda aberto; distribuição varia regionalmente.</td><td>Hoy he estudiado.</td></tr><tr><td>Pluscuamperfecto</td><td>Fato anterior a outro ponto passado.</td><td>Ya había estudiado cuando llamaste.</td></tr></table></div>
+<div class="card"><h3>Por e para: orientação inicial</h3><p><b>Para</b>: finalidade, destinatário, prazo, destino ou ponto de vista.</p><p><b>Por</b>: causa, meio, troca, duração aproximada, percurso ou agente da passiva.</p><div class="example"><div class="es">Estudio para mejorar. / Lo hice por ti.</div><div class="pt">Estudo para melhorar. / Fiz isso por sua causa ou em consideração a você.</div></div><p class="small">A escolha depende do sentido da frase; traduções palavra por palavra nem sempre funcionam.</p></div>
 </section>
-
+<footer>Mi Español • Material de estudo autoral • Seu progresso é salvo neste navegador.</footer>
 </main>
-
-<footer>MI ESPAÑOL · Aprende, practica y descubre.</footer>
-
 <script>
-const lessons=[
-{
-title:"1. El modo subjuntivo",
-text:"O subjuntivo expressa desejo, dúvida, possibilidade, emoção e situações não confirmadas.",
-examples:[
-"Espero que tengas un buen día.",
-"Es importante que estudies.",
-"No creo que sea verdad."
-],
-tip:"Atenção: o subjuntivo aparece frequentemente em orações introduzidas por que, quando há desejo, dúvida ou avaliação."
-},
-{
-title:"2. Ser y estar",
-text:"Os dois verbos significam ser ou estar, mas possuem usos diferentes. Ser costuma indicar características, identidade e origem. Estar indica estados, localização e condições.",
-examples:[
-"Mi hermana es médica.",
-"Estoy cansada hoy.",
-"Somos de Brasil."
-],
-tip:"Compare: Es aburrido (é entediante) e Está aburrido (está entediado)."
-},
-{
-title:"3. Los tiempos del pasado",
-text:"O pretérito indefinido apresenta ações concluídas. O imperfecto descreve hábitos, contextos e ações em desenvolvimento no passado.",
-examples:[
-"Ayer compré un libro.",
-"Cuando era niña, vivía en Brasil.",
-"Mientras estudiaba, sonó el teléfono."
-],
-tip:"A escolha do tempo verbal depende da perspectiva que você deseja transmitir."
-},
-{
-title:"4. Las oraciones condicionales",
-text:"As estruturas condicionais expressam hipóteses, possibilidades e situações imaginárias.",
-examples:[
-"Si tengo tiempo, viajaré.",
-"Si tuviera dinero, viajaría.",
-"Si hubiera estudiado, habría aprobado."
-],
-tip:"Observe a relação entre o tempo verbal da condição e o resultado."
-},
-{
-title:"5. Los conectores discursivos",
-text:"Os conectores organizam ideias e tornam a comunicação mais natural e sofisticada.",
-examples:[
-"Sin embargo, no estoy de acuerdo.",
-"Por lo tanto, debemos actuar.",
-"A pesar de que estaba cansada, salió."
-],
-tip:"Amplie seu vocabulário com conectores de contraste, consequência, causa e concessão."
-},
-{
-title:"6. El estilo indirecto",
-text:"O discurso indireto permite transmitir o que outra pessoa disse, perguntou ou pediu.",
-examples:[
-"Directo: Dijo: 'Estoy cansada'.",
-"Indirecto: Dijo que estaba cansada.",
-"Me preguntó si quería ir."
-],
-tip:"Observe as mudanças nos tempos verbais e nos pronomes."
-}
+const lessons = [
+{title:"1. Presente do indicativo e perífrases de presente",level:"Revisão avançada",sections:[
+["Formação","Verbos regulares: -AR: hablo, hablas, habla, hablamos, habláis, hablan; -ER: como, comes, come, comemos, coméis, comen; -IR: vivo, vives, vive, vivimos, vivís, viven. As terminações de vosotros aparecem na Espanha; na maior parte da América Latina usa-se ustedes."],
+["Usos","O presente expressa hábitos (Trabajo todos los días), verdades gerais (El agua hierve a 100 grados), situações atuais (Vivo en Bogotá) e futuro programado (Mañana salgo temprano). O contexto determina a leitura."],
+["Irregularidades importantes","Mudanças de raiz: pensar → pienso; poder → puedo; pedir → pido. Na primeira pessoa: tener → tengo; hacer → hago; salir → salgo; conocer → conozco. Alguns verbos combinam alterações: decir → digo, dices."],
+["Perífrases","Estar + gerúndio destaca uma ação em curso: Estoy leyendo. Ir a + infinitivo indica plano ou futuro próximo: Vamos a conversar. Soler + infinitivo expressa hábito: Suelo caminar. A perífrase não é sempre intercambiável com o presente simples."],
+["Atenção ao português","O espanhol não usa estar + gerúndio com a mesma frequência do português. Para hábitos, prefira Trabajo aquí, não Estoy trabajando aquí, salvo quando quiser enfatizar uma situação temporária ou em curso."]
+],examples:[["Ahora mismo estoy preparando la cena.","Neste momento estou preparando o jantar."],["Suelo leer antes de dormir.","Costumo ler antes de dormir."],["El próximo lunes empezamos el curso.","Na próxima segunda começamos o curso."]]},
+{title:"2. Pretérito perfecto compuesto",level:"Passado ligado ao presente",sections:[
+["Formação","Presente de haber + particípio: he hablado, has comido, ha vivido, hemos salido, habéis visto, han escrito. O particípio regular termina em -ado (hablar) ou -ido (comer, vivir)."],
+["Particípios irregulares","Entre os mais frequentes: abrir → abierto; decir → dicho; escribir → escrito; hacer → hecho; morir → muerto; poner → puesto; resolver → resuelto; romper → roto; ver → visto; volver → vuelto. Em tempos compostos, o particípio é invariável: Las he visto."],
+["Usos","Pode apresentar uma experiência sem data passada específica (He visitado Chile), uma ação passada com relevância atual (He perdido las llaves) ou algo ocorrido dentro de um período ainda aberto (Esta semana he trabajado mucho)."],
+["Variação latino-americana","O uso varia bastante. Em muitas regiões da América Latina, o pretérito indefinido aparece onde outras variedades usam o perfecto compuesto: Hoy fui al médico. Em outras regiões, Hoy he ido al médico é natural. Não existe uma única distribuição pan-hispânica."],
+["Contraste","Ayer fui al médico situa o evento em um período encerrado. Hoy he ido al médico pode relacioná-lo ao dia ainda em curso, mas a escolha regional também pesa."]
+],examples:[["¿Alguna vez has estado en Perú?","Você já esteve no Peru?"],["Esta mañana he recibido tu mensaje.","Hoje de manhã recebi sua mensagem."],["Ya hemos terminado el informe.","Já terminamos o relatório."]]},
+{title:"3. Pretérito indefinido",level:"Ações passadas concluídas",sections:[
+["Formação regular","-AR: hablé, hablaste, habló, hablamos, hablasteis, hablaron. -ER/-IR: comí, comiste, comió, comimos, comisteis, comieron. Repare nos acentos de yo e él/ella/usted."],
+["Usos","Apresenta acontecimentos concluídos em um período percebido como encerrado: Ayer llamé; En 2019 se mudó; La reunión duró dos horas. Também organiza a sequência principal de eventos em narrativas."],
+["Irregulares","ser/ir: fui, fuiste, fue, fuimos, fuisteis, fueron. tener: tuve; estar: estuve; poder: pude; poner: puse; saber: supe; hacer: hice (él hizo); decir: dije (dijeron); traer: traje (trajeron). As formas irregulares não levam acento."],
+["Mudanças ortográficas","Na primeira pessoa: buscar → busqué; llegar → llegué; empezar → empecé. A mudança preserva o som. Verbos -IR com mudança de raiz no presente podem mudar apenas na terceira pessoa: pedir → pidió/pidieron; dormir → durmió/durmieron."],
+["Contraste com imperfecto","Indefinido apresenta o evento como concluído; imperfecto mostra cenário, hábito ou ação em curso. A escolha muda o enquadramento, não apenas a data."]
+],examples:[["Ayer terminé el informe y lo envié.","Ontem terminei o relatório e o enviei."],["De repente, alguien abrió la puerta.","De repente, alguém abriu a porta."],["Vivió en México durante cinco años.","Morou no México durante cinco anos."]]},
+{title:"4. Pretérito imperfecto",level:"Hábitos, descrições e contexto",sections:[
+["Formação","-AR: hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban. -ER/-IR: comía, comías, comía, comíamos, comíais, comían. Apenas três verbos são irregulares: ser (era), ir (iba) e ver (veía)."],
+["Usos principais","Hábitos passados (De niño jugaba al fútbol); descrições e estados (La casa era grande); hora e idade no passado (Eran las ocho; Tenía diez años); ação em desenvolvimento quando outra ocorreu (Leía cuando sonó el teléfono)."],
+["Enquadramento narrativo","O imperfecto constrói o pano de fundo; o indefinido costuma avançar a narrativa. Exemplo: Llovía cuando salí. A chuva é o cenário; sair é o evento pontual."],
+["Não significa necessariamente ação inacabada","Podemos dizer Viví allí diez años com indefinido para apresentar o período como concluído, ou Vivía allí cuando lo conocí para situar uma circunstância de fundo."],
+["Cuidado com sempre e nunca","Siempre iba a esa cafetería apresenta hábito. Siempre fui responsable pode resumir uma característica ao longo de um período visto como completo. O contexto e a intenção comunicativa são decisivos."]
+],examples:[["Cuando era pequeña, pasaba los veranos en el campo.","Quando era pequena, passava os verões no campo."],["Mientras cocinaba, escuchaba la radio.","Enquanto cozinhava, ouvia rádio."],["Antes no entendía esta regla.","Antes eu não entendia esta regra."]]},
+{title:"5. Pretérito pluscuamperfecto e sequência do passado",level:"Anterioridade",sections:[
+["Formação","Imperfecto de haber + particípio: había, habías, había, habíamos, habíais, habían + hablado/comido/vivido. O particípio irregular mantém as mesmas formas: había dicho, habían vuelto."],
+["Uso central","Indica que uma ação aconteceu antes de outro momento ou evento passado: Cuando llegué, la película ya había empezado. A chegada é passada; o início do filme é anterior a ela."],
+["Com outros tempos","Indefinido marca o evento principal; imperfecto descreve o contexto; pluscuamperfecto recua mais um passo no passado. Exemplo: Estaba cansada porque había trabajado mucho y llegó tarde."],
+["Outras formas compostas","Pretérito anterior (hube terminado) é raro e literário. Em comunicação cotidiana, normalmente se usa o pluscuamperfecto ou o indefinido, conforme o sentido."]
+],examples:[["Nunca había visto algo parecido.","Eu nunca tinha visto algo parecido."],["Cuando llamaste, ya habíamos salido.","Quando você ligou, já tínhamos saído."]]},
+{title:"6. Futuro simple, futuro compuesto e condicional",level:"Projeção, hipótese e cortesia",sections:[
+["Futuro simple","Infinitivo + -é, -ás, -á, -emos, -éis, -án: hablaré, comerás, vivirá. Irregulares compartilham radicais: tener → tendr-; salir → saldr-; poder → podr-; poner → pondr-; saber → sabr-; hacer → har-; decir → dir-; haber → habr-; querer → querr-; venir → vendr-."],
+["Usos do futuro","Expressa previsão (Mañana lloverá), promessa ou decisão (Te llamaré) e conjectura sobre o presente (¿Dónde estará Ana? = Onde será que Ana está?). Para planos imediatos, ir a + infinitivo é muito comum."],
+["Futuro compuesto","Habré + particípio: habré terminado. Indica ação concluída antes de um ponto futuro (Para junio habré terminado) ou conjectura sobre o passado (Habrá olvidado la cita)."],
+["Condicional simple","Infinitivo + -ía, -ías, -ía, -íamos, -íais, -ían: hablaría. Radicais irregulares são os mesmos do futuro. Expressa hipótese, consequência de uma condição, conselho ou cortesia: ¿Podrías ayudarme?"],
+["Condicional compuesto","Habría + particípio: habría aceptado. Refere-se a uma consequência hipotética não realizada no passado ou a conjectura: Habría ido, pero estaba enfermo."]
+],examples:[["Si tuviera tiempo, viajaría más.","Se tivesse tempo, viajaria mais."],["A esta hora ya habrán llegado.","A esta hora já devem ter chegado."],["¿Podrías explicarlo otra vez?","Você poderia explicar isso outra vez?"]]},
+{title:"7. Presente do subjuntivo",level:"Desejo, dúvida, emoção e avaliação",sections:[
+["Formação","Parta da primeira pessoa do presente do indicativo, retire -o e acrescente terminações opostas: hablar → hable, hables, hable, hablemos, habléis, hablen; comer → coma, comas...; vivir → viva, vivas..."],
+["Irregularidades","Mudanças herdadas da primeira pessoa: tengo → tenga; hago → haga; conozco → conozca; digo → diga. Irregulares próprios: ser → sea; ir → vaya; haber → haya; saber → sepa; estar → esté; dar → dé."],
+["Mudança de raiz","Pensar → piense, pensemos; poder → pueda, podamos; pedir → pida, pidamos. Nos verbos -IR com alternância e>ie ou o>ue, a primeira e segunda pessoas do plural podem apresentar e>i ou o>u: sentir → sintamos; dormir → durmamos."],
+["Contextos frequentes","Desejo: Quiero que vengas. Emoção: Me alegra que estés aquí. Dúvida/negação: No creo que sea cierto. Finalidade: Te lo explico para que lo entiendas. Avaliação: Es importante que participes."],
+["Mesmo sujeito ou sujeitos diferentes","Com o mesmo sujeito, costuma-se usar infinitivo: Quiero estudiar. Com sujeitos diferentes, que + subjuntivo: Quiero que estudies. Não é uma regra mecânica absoluta, mas é um contraste muito produtivo."],
+["Indicativo ou subjuntivo?","A escolha depende do significado e da construção. Creo que tiene razón (afirmação); No creo que tenga razón (negação/dúvida). Busco un libro que explica el tema (referente identificado); Busco un libro que explique el tema (referente não identificado ou procurado)."]
+],examples:[["Espero que todo salga bien.","Espero que tudo dê certo."],["No es seguro que ellos puedan venir.","Não é certo que eles possam vir."],["Te llamo para que me cuentes qué pasó.","Ligo para que você me conte o que aconteceu."]]},
+{title:"8. Imperfecto e perfecto de subjuntivo",level:"Subjuntivo no passado e anterioridade",sections:[
+["Imperfecto do subjuntivo","Formas em -ra: hablar → hablara, hablaras, hablara, habláramos, hablarais, hablaran. Em -se: hablase, hablases... As duas séries são corretas; -ra é muito frequente na América Latina. Parte-se da terceira pessoa do plural do indefinido: hablaron → habla-; tuvieron → tuvie-; dijeron → dije-."],
+["Usos","Aparece após verbos de desejo, emoção, dúvida ou avaliação em contexto passado: Quería que vinieras; Me sorprendió que supieras la respuesta. Também em hipóteses: Si tuviera dinero, viajaría."],
+["Pretérito perfecto de subjuntivo","Presente do subjuntivo de haber + particípio: haya hablado, hayas comido, hayan visto. Expressa ação anterior relacionada a uma avaliação, emoção ou desejo no presente: Me alegra que hayas venido."],
+["Pluscuamperfecto de subjuntivo","Imperfecto do subjuntivo de haber + particípio: hubiera/hubiese hablado. Indica anterioridade em contexto passado ou hipótese irreal: Ojalá hubiera estudiado más."],
+["Concordância temporal","Quiero que vengas (referência presente/futura); Quería que vinieras (verbo principal no passado); Me alegra que hayas venido (ação anterior ao presente); Me alegró que hubieras venido (ação anterior a uma reação passada)."]
+],examples:[["Ojalá pudiera acompañarte.","Quem dera eu pudesse acompanhar você."],["Me habría gustado que me avisaras.","Eu teria gostado que você tivesse me avisado."],["No pensaba que fuera tan difícil.","Eu não achava que fosse tão difícil."]]},
+{title:"9. Orações condicionais",level:"Condições reais, possíveis e irreais",sections:[
+["Condição real ou aberta","Si + presente do indicativo, presente/futuro/imperativo: Si tengo tiempo, te llamo; Si tengo tiempo, te llamaré; Si tienes dudas, pregunta. Não se usa normalmente o futuro imediatamente após si condicional."],
+["Hipótese pouco provável ou imaginada","Si + imperfecto do subjuntivo, condicional simple: Si viviera cerca, iría caminando. A forma em -ra e a forma em -se são possíveis."],
+["Hipótese irreal no passado","Si + pluscuamperfecto do subjuntivo, condicional compuesto: Si hubiera salido antes, habría llegado a tiempo. A condição não se realizou."],
+["Combinações mistas","Uma condição passada pode ter consequência presente: Si hubiera aceptado el trabajo, ahora viviría en Madrid. A consequência também pode aparecer no passado, conforme o sentido."],
+["O que evitar","Na oração introduzida por si condicional, evite *Si tendría tiempo* e *Si habría sabido*. Prefira Si tuviera tiempo e Si hubiera sabido. Há usos de si com indicativo em perguntas indiretas e outros contextos, que não são a mesma estrutura condicional."]
+],examples:[["Si estudias con constancia, mejorarás.","Se você estudar com constância, vai melhorar."],["Si yo fuera tú, lo hablaría con ella.","Se eu fosse você, conversaria com ela."],["Si me lo hubieras dicho, te habría ayudado.","Se você tivesse me dito, eu teria ajudado."]]},
+{title:"10. Ser, estar e haber",level:"Identidade, estado, localização e existência",sections:[
+["Ser","Identidade, classificação, origem, material, relações, características apresentadas como definidoras, hora, data e eventos: Es médica; Somos de Brasil; La mesa es de madera; La reunión es en la sala 2."],
+["Estar","Estados e condições, localização de pessoas/coisas e resultado: Estoy cansada; La puerta está abierta; Madrid está en España. Para eventos, usa-se ser: El concierto es en el parque."],
+["Mudança de sentido","Es aburrido = é uma pessoa/coisa entediante; Está aburrido = está entediado. Es listo = é inteligente; Está listo = está pronto. A oposição não é simplesmente permanente versus temporário."],
+["Haber impessoal","Hay indica existência: Hay tres opciones. No passado: Había mucha gente; Hubo un problema. Como auxiliar, haber forma tempos compostos: Hemos llegado. Compare hay (existência) e está (localização de algo identificado)."],
+["Concordância","No uso impessoal padrão, haber permanece no singular: Había muchas personas, Hubo varios problemas. A concordância plural é comum em algumas variedades coloquiais, mas a norma formal recomenda o singular."]
+],examples:[["Hay una farmacia cerca, pero está cerrada.","Há uma farmácia perto, mas ela está fechada."],["La conferencia es mañana y será en línea.","A conferência é amanhã e será on-line."]]},
+{title:"11. Pronomes, preposições e colocação",level:"Estruturas que refinam a fluência",sections:[
+["Objeto direto e indireto","Objeto direto: lo, la, los, las. Objeto indireto: le, les. Exemplo: Entregué el informe a Marta → Se lo entregué. Quando le/les vem antes de lo/la/los/las, muda para se."],
+["Posição dos pronomes","Com verbo conjugado, o pronome costuma vir antes: Lo quiero comprar / Quiero comprarlo. Com infinitivo e gerúndio, pode vir unido: voy a decírtelo; está explicándomelo. Com imperativo afirmativo, une-se: Dímelo. No negativo, vem antes: No me lo digas."],
+["Leísmo, laísmo e variação","Leísmo de pessoa masculina singular é aceito em determinadas condições pela norma acadêmica; usos variam regionalmente. Laísmo e loísmo não são recomendados na norma-padrão. Em caso de dúvida, mantenha a distinção de função sintática."],
+["Por e para","Para: finalidade, destinatário, prazo, destino e ponto de vista. Por: causa, meio, troca, percurso, duração aproximada e agente da passiva. Por la mañana, por teléfono, por eso; para mañana, para ti, para aprender."],
+["Preposições e regência","A preposição frequentemente depende do verbo: depender de, insistir en, soñar con, acordarse de, pensar en, confiar en. Em espanhol, a preposição pessoal a aparece com objeto direto de pessoa definido: Vi a Laura."],
+["Atenção à tradução","Assistir a um filme = ver una película; gostar de = gustar de (Me gusta el café); pensar em = pensar en. Evite transferir automaticamente a preposição portuguesa."]
+],examples:[["Se lo expliqué a mis compañeros.","Expliquei isso aos meus colegas."],["No dejes de pensar en tus objetivos.","Não deixe de pensar nos seus objetivos."]]},
+{title:"12. Orações relativas, voz passiva e discurso indireto",level:"Sintaxe avançada",sections:[
+["Orações relativas","Que é o relativo mais geral: La persona que llamó. Quien/quienes refere-se a pessoas, sobretudo após preposição: La persona con quien hablé. El que/la que/los que/las que podem retomar referentes. Cuyo/cuya expressa posse e concorda com o elemento possuído: una autora cuyos libros..."],
+["Indicativo ou subjuntivo nas relativas","Conhecido/específico: Tengo un coche que funciona bien. Não identificado, hipotético ou procurado: Busco un coche que funcione bien. A escolha comunica se o referente é apresentado como existente/identificado ou não."],
+["Voz passiva","Passiva com ser + particípio concordando com o sujeito: La novela fue escrita por una autora chilena. A passiva com se é muito frequente: Se venden entradas; Se publicaron los resultados. Não confunda passiva com se impessoal: Se vive bien aquí."],
+["Discurso indireto","Mudanças dependem do verbo introdutor e do ponto de referência: Dice: «Estoy cansada» → Dice que está cansada. Dijo: «Estoy cansada» → Dijo que estaba cansada. Pronomes, advérbios de tempo e lugar também podem mudar conforme a situação."],
+["Conectores argumentativos","Causa: ya que, puesto que, dado que. Consequência: por lo tanto, así que, de ahí que (+ subjuntivo). Concessão: aunque (+ indicativo ou subjuntivo conforme o enquadramento), a pesar de que. Contraste: sin embargo, no obstante, en cambio. Finalidade: para que (+ subjuntivo)."],
+["Perífrases verbais","Llevar + gerúndio indica duração até o presente: Llevo dos años estudiando. Acabar de + infinitivo indica passado recente: Acabo de llegar. Dejar de + infinitivo indica interrupção: Dejó de fumar. Seguir + gerúndio indica continuidade: Sigue trabajando."]
+],examples:[["Se busca a una persona con experiencia.","Procura-se uma pessoa com experiência."],["Aunque sea difícil, vale la pena intentarlo.","Embora seja difícil, vale a pena tentar."]]}
 ];
 
-let completed=JSON.parse(localStorage.getItem("completed")||"[]");
-
-function show(id){
-["home","lessons","quiz","verbs"].forEach(x=>
-document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-}
-
-function updateProgress(){
-let p=Math.round(completed.length/lessons.length*100);
-document.getElementById("bar").style.width=p+"%";
-document.getElementById("percent").innerText="Seu progresso: "+p+"%";
-}
-
-function renderLessons(){
-document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`
-<div class="card">
-<strong>${l.title}</strong>
-<p>${completed.includes(i)?"✓ Concluída":"Aula disponível"}</p>
-<button onclick="openLesson(${i})">Estudar aula</button>
-</div>`).join("");
-}
-
-function openLesson(i){
-let l=lessons[i];
-let c=document.getElementById("lessonContent");
-c.classList.remove("hidden");
-c.innerHTML=`
-<h2>${l.title}</h2>
-<p class="lesson">${l.text}</p>
-<h3>Ejemplos</h3>
-${l.examples.map(e=>`<div class="example">${e}</div>`).join("")}
-<div class="example"><strong>Consejo:</strong> ${l.tip}</div>
-<button onclick="completeLesson(${i})">Marcar como concluída</button>`;
-c.scrollIntoView({behavior:"smooth"});
-}
-
-function completeLesson(i){
-if(!completed.includes(i))completed.push(i);
-localStorage.setItem("completed",JSON.stringify(completed));
-renderLessons();
-updateProgress();
-alert("¡Muy bien! Aula concluída.");
-}
-
-const questions=[
-{q:"Espero que tú _____ la respuesta.",a:["sabes","sepas","supiste"],c:1,e:"Com expressões de desejo, usamos o subjuntivo."},
-{q:"Cuando era niña, _____ en el campo.",a:["viví","vivía","viva"],c:1,e:"O imperfecto descreve hábitos e contextos no passado."},
-{q:"Si tuviera más tiempo, _____ más.",a:["viajaré","viajaría","viajaba"],c:1,e:"Na condição hipotética, usamos condicional no resultado."},
-{q:"No creo que él _____ razón.",a:["tiene","tenga","tuvo"],c:1,e:"No creo que expressa dúvida e pede subjuntivo."},
-{q:"A pesar de que _____ cansada, salió.",a:["estaba","esté","estaría"],c:0,e:"O indicativo apresenta aqui uma situação real no passado."},
-{q:"Me dijo que _____ ocupado.",a:["está","estaba","esté"],c:1,e:"No discurso indireto, o presente pode passar ao imperfecto."}
+const quiz = [
+{q:"Cuando era niña, ___ todos los veranos en casa de mis abuelos.",opts:["pasé","pasaba","he pasado"],a:1,why:"Pasaba apresenta um hábito repetido no passado. Pasé apresentaria o período como concluído; he pasado relacionaria a experiência a um período presente ou a uma leitura regional específica."},
+{q:"Ayer, cuando llegué, ellos ya ___.",opts:["se fueron","se habían ido","se iban"],a:1,why:"Se habían ido é pluscuamperfecto: a partida aconteceu antes da minha chegada."},
+{q:"No creo que ella ___ la respuesta.",opts:["sabe","sepa","sabía"],a:1,why:"No creo que introduz dúvida/negação de crença e normalmente pede subjuntivo: sepa."},
+{q:"Si tuviera más tiempo, ___ otro idioma.",opts:["aprendo","aprenderé","aprendería"],a:2,why:"Estrutura hipotética: si + imperfecto de subjuntivo, condicional simple."},
+{q:"Busco un apartamento que ___ cerca del trabajo.",opts:["está","esté","estuvo"],a:1,why:"O apartamento ainda não está identificado; a relativa descreve uma característica desejada, por isso usa-se subjuntivo."},
+{q:"Esta semana ___ muchísimo trabajo.",opts:["tuve","he tenido","tenía"],a:1,why:"He tenido é uma possibilidade natural quando a semana é percebida como período ainda aberto. Em várias regiões latino-americanas, tuve também é comum."},
+{q:"Si me lo ___ antes, te habría ayudado.",opts:["decías","hubieras dicho","dirías"],a:1,why:"Hipótese irreal no passado: si + pluscuamperfecto de subjuntivo; consequência com condicional compuesto."},
+{q:"La reunión ___ mañana a las nueve.",opts:["está","es","hay"],a:1,why:"Para eventos, usa-se ser para indicar local ou momento: La reunión es mañana."},
+{q:"No ___ lo que pasó; explícamelo.",opts:["sé","sepa","sabía"],a:0,why:"A frase afirma desconhecimento no presente; usa-se presente do indicativo: sé."},
+{q:"Me alegra que ustedes ___ venido.",opts:["han","hayan","habían"],a:1,why:"A expressão de emoção me alegra que pede subjuntivo. Como a chegada é anterior ao sentimento presente, usa-se perfecto de subjuntivo: hayan venido."}
 ];
-
-let qIndex=0;
-let score=0;
-let answered=false;
-
-function renderQuestion(){
-let q=questions[qIndex];
-answered=false;
-document.getElementById("question").innerHTML=
-"<h3>"+(qIndex+1)+". "+q.q+"</h3>";
-document.getElementById("answers").innerHTML=q.a.map((a,i)=>
-`<button class="option" onclick="answer(${i})">${a}</button>`).join("");
-document.getElementById("feedback").innerText="";
-}
-
-function answer(i){
-if(answered)return;
-answered=true;
-let q=questions[qIndex];
-if(i===q.c){
-score++;
-document.getElementById("feedback").innerText="¡Correcto! "+q.e;
-}else{
-document.getElementById("feedback").innerText="Resposta correta: "+q.a[q.c]+". "+q.e;
-}
-}
-
-function nextQuestion(){
-if(!answered){
-alert("Escolha uma resposta primeiro.");
-return;
-}
-qIndex++;
-if(qIndex>=questions.length){
-document.getElementById("question").innerHTML=
-"<h3>Resultado: "+score+" de "+questions.length+"</h3>";
-document.getElementById("answers").innerHTML=
-"<p>"+(score>=4?"¡Excelente trabajo!":"¡Sigue practicando!")+"</p>";
-document.getElementById("feedback").innerText="";
-qIndex=0;
-score=0;
-return;
-}
-renderQuestion();
-}
-
-const conjugations={
-hablar:{
-presente:["hablo","hablas","habla","hablamos","habláis","hablan"],
-preterito:["hablé","hablaste","habló","hablamos","hablasteis","hablaron"],
-imperfecto:["hablaba","hablabas","hablaba","hablábamos","hablabais","hablaban"],
-subjuntivo:["hable","hables","hable","hablemos","habléis","hablen"]
-},
-comer:{
-presente:["como","comes","come","comemos","coméis","comen"],
-preterito:["comí","comiste","comió","comimos","comisteis","comieron"],
-imperfecto:["comía","comías","comía","comíamos","comíais","comían"],
-subjuntivo:["coma","comas","coma","comamos","comáis","coman"]
-},
-vivir:{
-presente:["vivo","vives","vive","vivimos","vivís","viven"],
-preterito:["viví","viviste","vivió","vivimos","vivisteis","vivieron"],
-imperfecto:["vivía","vivías","vivía","vivíamos","vivíais","vivían"],
-subjuntivo:["viva","vivas","viva","vivamos","viváis","vivan"]
-},
-ser:{
-presente:["soy","eres","es","somos","sois","son"],
-preterito:["fui","fuiste","fue","fuimos","fuisteis","fueron"],
-imperfecto:["era","eras","era","éramos","erais","eran"],
-subjuntivo:["sea","seas","sea","seamos","seáis","sean"]
-},
-estar:{
-presente:["estoy","estás","está","estamos","estáis","están"],
-preterito:["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"],
-imperfecto:["estaba","estabas","estaba","estábamos","estabais","estaban"],
-subjuntivo:["esté","estés","esté","estemos","estéis","estén"]
-},
-ir:{
-presente:["voy","vas","va","vamos","vais","van"],
-preterito:["fui","fuiste","fue","fuimos","fuisteis","fueron"],
-imperfecto:["iba","ibas","iba","íbamos","ibais","iban"],
-subjuntivo:["vaya","vayas","vaya","vayamos","vayáis","vayan"]
-}
+let completed = JSON.parse(localStorage.getItem("miEspanolCompleted")||"[]");
+function updateProgress(){let pct=Math.round(completed.length/lessons.length*100);document.getElementById("progressText").textContent=pct+"%";document.getElementById("progressBar").style.width=pct+"%";document.getElementById("progressDetail").textContent=completed.length+" de "+lessons.length+" aulas concluídas."}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function renderLessons(){const root=document.getElementById("lessonList");root.innerHTML="";lessons.forEach((l,i)=>{let card=document.createElement("div");card.className="card";let done=completed.includes(i);let sections=l.sections.map(s=>`<h4>${s[0]}</h4><p>${s[1]}</p>`).join("");let examples=l.examples.map(e=>`<div class="example"><div class="es">${e[0]}</div><div class="pt">${e[1]}</div></div>`).join("");card.innerHTML=`<div class="module"><span class="tag">${l.level}</span><h3>${l.title}</h3><p>${done?"✓ Aula concluída":"Aula disponível"}</p><details class="lesson"><summary>Estudar conteúdo completo</summary><div class="lesson-body">${sections}<h4>Exemplos comentados</h4>${examples}<div class="note"><b>Estratégia de estudo:</b> crie três frases próprias usando a estrutura desta aula e explique por que escolheu esse tempo ou modo verbal.</div></div></details><button class="btn" data-done="${i}">${done?"Desmarcar conclusão":"Marcar como concluída"}</button></div>`;root.appendChild(card)});root.querySelectorAll("[data-done]").forEach(b=>b.addEventListener("click",()=>{let i=Number(b.dataset.done);completed=completed.includes(i)?completed.filter(x=>x!==i):[...completed,i];localStorage.setItem("miEspanolCompleted",JSON.stringify(completed));renderLessons();updateProgress()}))}
+let qi=0;function renderQuiz(){let q=quiz[qi],root=document.getElementById("quizArea");root.innerHTML=`<span class="tag">Questão ${qi+1} de ${quiz.length}</span><h3 style="margin-top:12px">${q.q}</h3>${q.opts.map((o,i)=>`<button class="answer" style="width:100%;text-align:left" data-opt="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}<div id="feedback" class="feedback"></div><button id="nextQ" class="btn" style="margin-top:14px" disabled>${qi===quiz.length-1?"Recomeçar":"Próxima questão"}</button>`;root.querySelectorAll("[data-opt]").forEach(b=>b.addEventListener("click",()=>{root.querySelectorAll("[data-opt]").forEach(x=>x.disabled=true);let ok=Number(b.dataset.opt)===q.a;let f=document.getElementById("feedback");f.style.display="block";f.className="feedback "+(ok?"correct":"wrong");f.innerHTML=`<b>${ok?"Muito bem!":"Vamos revisar."}</b><br>${q.why}`;document.getElementById("nextQ").disabled=false}));document.getElementById("nextQ").addEventListener("click",()=>{qi=(qi+1)%quiz.length;renderQuiz()})}
+const forms={
+hablar:{pres:["hablo","hablas","habla","hablamos","habláis","hablan"],indef:["hablé","hablaste","habló","hablamos","hablasteis","hablaron"],imp:["hablaba","hablabas","hablaba","hablábamos","hablabais","hablaban"],fut:["hablaré","hablarás","hablará","hablaremos","hablaréis","hablarán"],cond:["hablaría","hablarías","hablaría","hablaríamos","hablaríais","hablarían"],subj:["hable","hables","hable","hablemos","habléis","hablen"],subjimp:["hablara","hablaras","hablara","habláramos","hablarais","hablaran"]},
+comer:{pres:["como","comes","come","comemos","coméis","comen"],indef:["comí","comiste","comió","comimos","comisteis","comieron"],imp:["comía","comías","comía","comíamos","comíais","comían"],fut:["comeré","comerás","comerá","comeremos","comeréis","comerán"],cond:["comería","comerías","comería","comeríamos","comeríais","comerían"],subj:["coma","comas","coma","comamos","comáis","coman"],subjimp:["comiera","comieras","comiera","comiéramos","comierais","comieran"]},
+vivir:{pres:["vivo","vives","vive","vivimos","vivís","viven"],indef:["viví","viviste","vivió","vivimos","vivisteis","vivieron"],imp:["vivía","vivías","vivía","vivíamos","vivíais","vivían"],fut:["viviré","vivirás","vivirá","viviremos","viviréis","vivirán"],cond:["viviría","vivirías","viviría","viviríamos","viviríais","vivirían"],subj:["viva","vivas","viva","vivamos","viváis","vivan"],subjimp:["viviera","vivieras","viviera","viviéramos","vivierais","vivieran"]},
+tener:{pres:["tengo","tienes","tiene","tenemos","tenéis","tienen"],indef:["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"],imp:["tenía","tenías","tenía","teníamos","teníais","tenían"],fut:["tendré","tendrás","tendrá","tendremos","tendréis","tendrán"],cond:["tendría","tendrías","tendría","tendríamos","tendríais","tendrían"],subj:["tenga","tengas","tenga","tengamos","tengáis","tengan"],subjimp:["tuviera","tuvieras","tuviera","tuviéramos","tuvierais","tuvieran"]},
+ser:{pres:["soy","eres","es","somos","sois","son"],indef:["fui","fuiste","fue","fuimos","fuisteis","fueron"],imp:["era","eras","era","éramos","erais","eran"],fut:["seré","serás","será","seremos","seréis","serán"],cond:["sería","serías","sería","seríamos","seríais","serían"],subj:["sea","seas","sea","seamos","seáis","sean"],subjimp:["fuera","fueras","fuera","fuéramos","fuerais","fueran"]},
+estar:{pres:["estoy","estás","está","estamos","estáis","están"],indef:["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"],imp:["estaba","estabas","estaba","estábamos","estabais","estaban"],fut:["estaré","estarás","estará","estaremos","estaréis","estarán"],cond:["estaría","estarías","estaría","estaríamos","estaríais","estarían"],subj:["esté","estés","esté","estemos","estéis","estén"],subjimp:["estuviera","estuvieras","estuviera","estuviéramos","estuvierais","estuvieran"]},
+ir:{pres:["voy","vas","va","vamos","vais","van"],indef:["fui","fuiste","fue","fuimos","fuisteis","fueron"],imp:["iba","ibas","iba","íbamos","ibais","iban"],fut:["iré","irás","irá","iremos","iréis","irán"],cond:["iría","irías","iría","iríamos","iríais","irían"],subj:["vaya","vayas","vaya","vayamos","vayáis","vayan"],subjimp:["fuera","fueras","fuera","fuéramos","fuerais","fueran"]},
+hacer:{pres:["hago","haces","hace","hacemos","hacéis","hacen"],indef:["hice","hiciste","hizo","hicimos","hicisteis","hicieron"],imp:["hacía","hacías","hacía","hacíamos","hacíais","hacían"],fut:["haré","harás","hará","haremos","haréis","harán"],cond:["haría","harías","haría","haríamos","haríais","harían"],subj:["haga","hagas","haga","hagamos","hagáis","hagan"],subjimp:["hiciera","hicieras","hiciera","hiciéramos","hicierais","hicieran"]},
+poder:{pres:["puedo","puedes","puede","podemos","podéis","pueden"],indef:["pude","pudiste","pudo","pudimos","pudisteis","pudieron"],imp:["podía","podías","podía","podíamos","podíais","podían"],fut:["podré","podrás","podrá","podremos","podréis","podrán"],cond:["podría","podrías","podría","podríamos","podríais","podrían"],subj:["pueda","puedas","pueda","podamos","podáis","puedan"],subjimp:["pudiera","pudieras","pudiera","pudiéramos","pudierais","pudieran"]},
+decir:{pres:["digo","dices","dice","decimos","decís","dicen"],indef:["dije","dijiste","dijo","dijimos","dijisteis","dijeron"],imp:["decía","decías","decía","decíamos","decíais","decían"],fut:["diré","dirás","dirá","diremos","diréis","dirán"],cond:["diría","dirías","diría","diríamos","diríais","dirían"],subj:["diga","digas","diga","digamos","digáis","digan"],subjimp:["dijera","dijeras","dijera","dijéramos","dijerais","dijeran"]}
 };
-
-function conjugate(){
-let v=document.getElementById("verb").value;
-let t=document.getElementById("tense").value;
-let persons=["Yo","Tú","Él / Ella / Usted","Nosotros","Vosotros","Ellos / Ellas / Ustedes"];
-document.getElementById("conjugation").innerHTML=
-"<h3>"+v+" — "+t+"</h3>"+
-conjugations[v][t].map((x,i)=>
-`<div class="example"><strong>${persons[i]}:</strong> ${x}</div>`).join("");
-}
-
-renderLessons();
-updateProgress();
-renderQuestion();
+const persons=["yo","tú","él / ella / usted","nosotros/as","vosotros/as","ellos / ellas / ustedes"];
+const tenseNames={pres:"Presente do indicativo",indef:"Pretérito indefinido",imp:"Pretérito imperfecto",fut:"Futuro simple",cond:"Condicional simple",subj:"Presente do subjuntivo",subjimp:"Imperfecto do subjuntivo (-ra)"};
+function renderConjugation(){let v=document.getElementById("verbSelect").value,t=document.getElementById("tenseSelect").value;let rows=forms[v][t].map((x,i)=>`<tr><td>${persons[i]}</td><td><b>${x}</b></td></tr>`).join("");document.getElementById("conjugation").innerHTML=`<h3>${v} — ${tenseNames[t]}</h3><table><tr><th>Pessoa</th><th>Forma</th></tr>${rows}</table><p class="small">Vosotros/as é usado principalmente na Espanha. Na maior parte da América Latina, usa-se ustedes com formas de terceira pessoa do plural.</p>`}
+document.getElementById("verbSelect").addEventListener("change",renderConjugation);document.getElementById("tenseSelect").addEventListener("change",renderConjugation);
+renderLessons();renderQuiz();renderConjugation();updateProgress();
 </script>
-
 </body>
 </html>
