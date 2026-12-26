@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b35">
+<title>Mi Español</title>
+
+<style>
+:root {
+  --bg:#f5f3ee;
+  --dark:#172b35;
+  --green:#527b68;
+  --orange:#d78b65;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--dark);
+}
+header{
+ background:var(--dark);
+ color:white;
+ padding:28px 22px;
+ border-radius:0 0 25px 25px;
+}
+header small{color:#c5d4cb;letter-spacing:2px}
+header h1{font-family:Georgia,serif;font-size:34px;margin:12px 0 5px}
+header p{color:#d8e2dc}
+main{padding:20px;max-width:700px;margin:auto}
+.card{
+ background:white;
+ border-radius:16px;
+ padding:20px;
+ margin:15px 0;
+ box-shadow:0 3px 14px #0000000c;
+}
+h2{font-family:Georgia,serif}
+button{
+ border:0;
+ border-radius:10px;
+ padding:13px 17px;
+ background:var(--green);
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+ margin:5px 3px 5px 0;
+}
+button.secondary{background:#e9eee9;color:var(--dark)}
+button.orange{background:var(--orange)}
+input,select{
+ width:100%;padding:13px;border:1px solid #ddd;
+ border-radius:9px;font-size:16px;margin:8px 0;
+ background:white;
+}
+.progress{height:9px;background:#e5e5e5;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--green);width:0%}
+.lesson{line-height:1.65}
+.example{background:#f0f3ef;padding:13px;border-left:4px solid var(--green);margin:12px 0;border-radius:5px}
+.option{display:block;width:100%;text-align:left;background:#edf1ed;color:var(--dark);margin:8px 0}
+.option:hover{background:#dce8df}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
+nav button{flex:1;min-width:90px}
+footer{text-align:center;color:#888;padding:30px;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<small>APRENDIZAJE · CULTURA · GRAMÁTICA</small>
+<h1>Mi Español</h1>
+<p>Un camino hacia el dominio del español.</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>¡Bienvenida!</h2>
+<p>Seu espaço de aperfeiçoamento do espanhol.</p>
+<p><strong>Nível:</strong> Avançado</p>
+<p><strong>Variedade:</strong> Espanhol latino-americano</p>
+<p><strong>Método:</strong> Gramática, prática e cultura.</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="percent">Seu progresso: 0%</p>
+</section>
+
+<nav>
+<button onclick="show('home')">Início</button>
+<button onclick="show('lessons')">Aulas</button>
+<button onclick="show('quiz')">Exercícios</button>
+<button onclick="show('verbs')">Verbos</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>Tu recorrido</h2>
+<p>Estude um pouco todos os dias. A consistência é o segredo da fluência.</p>
+<button onclick="show('lessons')">Começar a estudar</button>
+</div>
+<div class="card">
+<h2>Objetivo de aprendizagem</h2>
+<p>Dominar estruturas avançadas, tempos verbais, subjuntivo, conectores e nuances do espanhol.</p>
+</div>
+</section>
+
+<section id="lessons" class="hidden">
+<h2>Biblioteca de gramática</h2>
+<div id="lessonList"></div>
+<div id="lessonContent" class="card hidden"></div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="card">
+<h2>Prueba de conocimientos</h2>
+<p>Teste seu domínio da gramática espanhola.</p>
+<div id="question"></div>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button onclick="nextQuestion()">Próxima questão</button>
+</div>
+</section>
+
+<section id="verbs" class="hidden">
+<div class="card">
+<h2>Conjugador de verbos</h2>
+<p>Escolha um verbo e um tempo verbal.</p>
+<select id="verb">
+<option value="hablar">Hablar</option>
+<option value="comer">Comer</option>
+<option value="vivir">Vivir</option>
+<option value="ser">Ser</option>
+<option value="estar">Estar</option>
+<option value="ir">Ir</option>
+</select>
+<select id="tense">
+<option value="presente">Presente de indicativo</option>
+<option value="preterito">Pretérito indefinido</option>
+<option value="imperfecto">Pretérito imperfecto</option>
+<option value="subjuntivo">Presente de subjuntivo</option>
+</select>
+<button onclick="conjugate()">Conjugar</button>
+<div id="conjugation"></div>
+</div>
+</section>
+
+</main>
+
+<footer>MI ESPAÑOL · Aprende, practica y descubre.</footer>
+
+<script>
+const lessons=[
+{
+title:"1. El modo subjuntivo",
+text:"O subjuntivo expressa desejo, dúvida, possibilidade, emoção e situações não confirmadas.",
+examples:[
+"Espero que tengas un buen día.",
+"Es importante que estudies.",
+"No creo que sea verdad."
+],
+tip:"Atenção: o subjuntivo aparece frequentemente em orações introduzidas por que, quando há desejo, dúvida ou avaliação."
+},
+{
+title:"2. Ser y estar",
+text:"Os dois verbos significam ser ou estar, mas possuem usos diferentes. Ser costuma indicar características, identidade e origem. Estar indica estados, localização e condições.",
+examples:[
+"Mi hermana es médica.",
+"Estoy cansada hoy.",
+"Somos de Brasil."
+],
+tip:"Compare: Es aburrido (é entediante) e Está aburrido (está entediado)."
+},
+{
+title:"3. Los tiempos del pasado",
+text:"O pretérito indefinido apresenta ações concluídas. O imperfecto descreve hábitos, contextos e ações em desenvolvimento no passado.",
+examples:[
+"Ayer compré un libro.",
+"Cuando era niña, vivía en Brasil.",
+"Mientras estudiaba, sonó el teléfono."
+],
+tip:"A escolha do tempo verbal depende da perspectiva que você deseja transmitir."
+},
+{
+title:"4. Las oraciones condicionales",
+text:"As estruturas condicionais expressam hipóteses, possibilidades e situações imaginárias.",
+examples:[
+"Si tengo tiempo, viajaré.",
+"Si tuviera dinero, viajaría.",
+"Si hubiera estudiado, habría aprobado."
+],
+tip:"Observe a relação entre o tempo verbal da condição e o resultado."
+},
+{
+title:"5. Los conectores discursivos",
+text:"Os conectores organizam ideias e tornam a comunicação mais natural e sofisticada.",
+examples:[
+"Sin embargo, no estoy de acuerdo.",
+"Por lo tanto, debemos actuar.",
+"A pesar de que estaba cansada, salió."
+],
+tip:"Amplie seu vocabulário com conectores de contraste, consequência, causa e concessão."
+},
+{
+title:"6. El estilo indirecto",
+text:"O discurso indireto permite transmitir o que outra pessoa disse, perguntou ou pediu.",
+examples:[
+"Directo: Dijo: 'Estoy cansada'.",
+"Indirecto: Dijo que estaba cansada.",
+"Me preguntó si quería ir."
+],
+tip:"Observe as mudanças nos tempos verbais e nos pronomes."
+}
+];
+
+let completed=JSON.parse(localStorage.getItem("completed")||"[]");
+
+function show(id){
+["home","lessons","quiz","verbs"].forEach(x=>
+document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function updateProgress(){
+let p=Math.round(completed.length/lessons.length*100);
+document.getElementById("bar").style.width=p+"%";
+document.getElementById("percent").innerText="Seu progresso: "+p+"%";
+}
+
+function renderLessons(){
+document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`
+<div class="card">
+<strong>${l.title}</strong>
+<p>${completed.includes(i)?"✓ Concluída":"Aula disponível"}</p>
+<button onclick="openLesson(${i})">Estudar aula</button>
+</div>`).join("");
+}
+
+function openLesson(i){
+let l=lessons[i];
+let c=document.getElementById("lessonContent");
+c.classList.remove("hidden");
+c.innerHTML=`
+<h2>${l.title}</h2>
+<p class="lesson">${l.text}</p>
+<h3>Ejemplos</h3>
+${l.examples.map(e=>`<div class="example">${e}</div>`).join("")}
+<div class="example"><strong>Consejo:</strong> ${l.tip}</div>
+<button onclick="completeLesson(${i})">Marcar como concluída</button>`;
+c.scrollIntoView({behavior:"smooth"});
+}
+
+function completeLesson(i){
+if(!completed.includes(i))completed.push(i);
+localStorage.setItem("completed",JSON.stringify(completed));
+renderLessons();
+updateProgress();
+alert("¡Muy bien! Aula concluída.");
+}
+
+const questions=[
+{q:"Espero que tú _____ la respuesta.",a:["sabes","sepas","supiste"],c:1,e:"Com expressões de desejo, usamos o subjuntivo."},
+{q:"Cuando era niña, _____ en el campo.",a:["viví","vivía","viva"],c:1,e:"O imperfecto descreve hábitos e contextos no passado."},
+{q:"Si tuviera más tiempo, _____ más.",a:["viajaré","viajaría","viajaba"],c:1,e:"Na condição hipotética, usamos condicional no resultado."},
+{q:"No creo que él _____ razón.",a:["tiene","tenga","tuvo"],c:1,e:"No creo que expressa dúvida e pede subjuntivo."},
+{q:"A pesar de que _____ cansada, salió.",a:["estaba","esté","estaría"],c:0,e:"O indicativo apresenta aqui uma situação real no passado."},
+{q:"Me dijo que _____ ocupado.",a:["está","estaba","esté"],c:1,e:"No discurso indireto, o presente pode passar ao imperfecto."}
+];
+
+let qIndex=0;
+let score=0;
+let answered=false;
+
+function renderQuestion(){
+let q=questions[qIndex];
+answered=false;
+document.getElementById("question").innerHTML=
+"<h3>"+(qIndex+1)+". "+q.q+"</h3>";
+document.getElementById("answers").innerHTML=q.a.map((a,i)=>
+`<button class="option" onclick="answer(${i})">${a}</button>`).join("");
+document.getElementById("feedback").innerText="";
+}
+
+function answer(i){
+if(answered)return;
+answered=true;
+let q=questions[qIndex];
+if(i===q.c){
+score++;
+document.getElementById("feedback").innerText="¡Correcto! "+q.e;
+}else{
+document.getElementById("feedback").innerText="Resposta correta: "+q.a[q.c]+". "+q.e;
+}
+}
+
+function nextQuestion(){
+if(!answered){
+alert("Escolha uma resposta primeiro.");
+return;
+}
+qIndex++;
+if(qIndex>=questions.length){
+document.getElementById("question").innerHTML=
+"<h3>Resultado: "+score+" de "+questions.length+"</h3>";
+document.getElementById("answers").innerHTML=
+"<p>"+(score>=4?"¡Excelente trabajo!":"¡Sigue practicando!")+"</p>";
+document.getElementById("feedback").innerText="";
+qIndex=0;
+score=0;
+return;
+}
+renderQuestion();
+}
+
+const conjugations={
+hablar:{
+presente:["hablo","hablas","habla","hablamos","habláis","hablan"],
+preterito:["hablé","hablaste","habló","hablamos","hablasteis","hablaron"],
+imperfecto:["hablaba","hablabas","hablaba","hablábamos","hablabais","hablaban"],
+subjuntivo:["hable","hables","hable","hablemos","habléis","hablen"]
+},
+comer:{
+presente:["como","comes","come","comemos","coméis","comen"],
+preterito:["comí","comiste","comió","comimos","comisteis","comieron"],
+imperfecto:["comía","comías","comía","comíamos","comíais","comían"],
+subjuntivo:["coma","comas","coma","comamos","comáis","coman"]
+},
+vivir:{
+presente:["vivo","vives","vive","vivimos","vivís","viven"],
+preterito:["viví","viviste","vivió","vivimos","vivisteis","vivieron"],
+imperfecto:["vivía","vivías","vivía","vivíamos","vivíais","vivían"],
+subjuntivo:["viva","vivas","viva","vivamos","viváis","vivan"]
+},
+ser:{
+presente:["soy","eres","es","somos","sois","son"],
+preterito:["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+imperfecto:["era","eras","era","éramos","erais","eran"],
+subjuntivo:["sea","seas","sea","seamos","seáis","sean"]
+},
+estar:{
+presente:["estoy","estás","está","estamos","estáis","están"],
+preterito:["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"],
+imperfecto:["estaba","estabas","estaba","estábamos","estabais","estaban"],
+subjuntivo:["esté","estés","esté","estemos","estéis","estén"]
+},
+ir:{
+presente:["voy","vas","va","vamos","vais","van"],
+preterito:["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+imperfecto:["iba","ibas","iba","íbamos","ibais","iban"],
+subjuntivo:["vaya","vayas","vaya","vayamos","vayáis","vayan"]
+}
+};
+
+function conjugate(){
+let v=document.getElementById("verb").value;
+let t=document.getElementById("tense").value;
+let persons=["Yo","Tú","Él / Ella / Usted","Nosotros","Vosotros","Ellos / Ellas / Ustedes"];
+document.getElementById("conjugation").innerHTML=
+"<h3>"+v+" — "+t+"</h3>"+
+conjugations[v][t].map((x,i)=>
+`<div class="example"><strong>${persons[i]}:</strong> ${x}</div>`).join("");
+}
+
+renderLessons();
+updateProgress();
+renderQuestion();
+</script>
+
+</body>
+</html>
